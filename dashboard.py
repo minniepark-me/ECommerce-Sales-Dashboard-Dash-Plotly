@@ -63,8 +63,11 @@ region_data = df.groupby('Region')[['Sales']].sum().reset_index()
 # Initialize app with the Flatly theme
 app = Dash(__name__, external_stylesheets=[dbc.themes.FLATLY])
 
+# CRUCIAL LINE FOR GUNICORN DEPLOYMENT
+server = app.server 
+
 app.layout = dbc.Container(style={'padding': '20px'}, children=[
-    
+# ... rest of your layout    
     # 1. Title Row
     dbc.Row(dbc.Col(
         html.H1("E-Commerce Sales Revenue Dashboard (INR)", className="text-center text-primary mb-4")
